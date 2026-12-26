@@ -1,10 +1,12 @@
 # AI Resume Analyzer
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel)](https://ai-resume-analyzer-puce-theta.vercel.app)
+
 An AI-powered resume and job description analyzer that compares candidate experience against job requirements, highlights matching and missing skills, estimates a match score, and suggests targeted improvements—built with a lightweight static frontend and an **n8n** LLM workflow with automatic model fallback and Google Sheets logging.
 
 ## Live Demo
 
-- **Frontend (Vercel):** *Deployment URL will be updated right after Vercel deployment.*
+- **Frontend (Vercel):** [https://ai-resume-analyzer-puce-theta.vercel.app](https://ai-resume-analyzer-puce-theta.vercel.app)
 - **Backend:** Hosted on **n8n** (`POST` webhook endpoint configured via `WEBHOOK_URL`)
 
 ---
