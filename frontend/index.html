@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='bold' fill='white'%3ERA%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI Resume Analyzer</h1>
+      <p>Compare your resume with a job description.</p>
+    </header>
+
+    <form id="analyzerForm">
+      <label for="resume">Resume Content</label>
+      <textarea
+        id="resume"
+        rows="8"
+        required
+        placeholder="Paste your resume content here..."
+      ></textarea>
+
+      <label for="jobDescription">Job Description</label>
+      <textarea
+        id="jobDescription"
+        rows="6"
+        required
+        placeholder="Paste the job requirements here..."
+      ></textarea>
+
+      <button id="analyzeBtn" type="submit">
+        Analyze Resume
+      </button>
+    </form>
+
+    <p id="status" role="status"></p>
+
+    <section id="result" hidden>
+      <h2>Analysis Result</h2>
+
+      <div class="score-card">
+        <h3>Estimated Match Score</h3>
+        <strong id="score"></strong>
+        <div class="progress">
+          <div id="progressFill"></div>
+        </div>
+      </div>
+
+      <h3>Matching Skills</h3>
+      <div id="matchingSkills" class="tags"></div>
+
+      <h3>Missing Skills</h3>
+      <div id="missingSkills" class="tags"></div>
+
+      <h3>Strengths</h3>
+      <ul id="strengths"></ul>
+
+      <h3>Improvement Suggestions</h3>
+      <ul id="improvements"></ul>
+
+      <h3>Summary</h3>
+      <div id="summary" class="summary-content"></div>
+
+      <small>AI-generated estimate for learning purposes.</small>
+    </section>
+  </main>
+
+  <!-- Markdown parser & HTML sanitizer (graceful fallback to plain text if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dompurify.min.js"></script>
+  <!-- Runtime config (generated from .env locally or Vercel Environment Variables) -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

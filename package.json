@@ -1,0 +1,13 @@
+{
+  "name": "ai-resume-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered resume and job description analyzer frontend backed by an n8n LLM workflow.",
+  "scripts": {
+    "build": "node scripts/build-config.mjs",
+    "dev": "npm run build && python3 -m http.server 5173 --directory frontend"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

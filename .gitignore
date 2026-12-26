@@ -1,0 +1,15 @@
+# Environment variables & generated runtime config
+.env
+.env.*
+!.env.example
+frontend/config.js
+
+# Dependencies & build/deploy artifacts
+node_modules/
+.vercel/
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
