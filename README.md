@@ -134,56 +134,39 @@ flowchart LR
 
 ---
 
-## Local Setup
+## Deployment
 
-### Prerequisites
-- **Node.js** `>= 18`
-- **Python 3** (used by `npm run dev` to serve `frontend/` locally)
-- An active **n8n** instance with the workflow imported and published
+- **Frontend (Vercel):** Automatically built and deployed from the `main` branch using `vercel.json` (`buildCommand: "node scripts/build-config.mjs"`, `outputDirectory: "frontend"`). During build, `scripts/build-config.mjs` reads `WEBHOOK_URL` from Vercel Environment Variables and generates `frontend/config.js` without exposing secrets in Git.
+  - **Production URL:** [https://ai-resume-analyzer-puce-theta.vercel.app](https://ai-resume-analyzer-puce-theta.vercel.app)
+- **Backend (n8n):** Hosted on a published n8n instance exposing the `POST /webhook/resume-analyzer` endpoint with CORS enabled (`allowedOrigins: "*"`), backed by Google Gemini (primary), NVIDIA Nemotron (fallback), and Google Sheets logging.
 
-### Steps
+---
+
+## Run Locally / Self-Host
+
+### 1. Run Frontend Locally
+
+**Prerequisites:** Node.js `>= 18` and Python 3 (for `npm run dev`).
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/AnandKumar56/AI-Resume-Analyzer.git
 cd AI-Resume-Analyzer
-
-# 2. Configure environment variables
 cp .env.example .env
 # Edit .env and set WEBHOOK_URL to your published n8n webhook URL
-
-# 3. Generate frontend/config.js and start the local server
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173`. (To only generate `frontend/config.js`, run `npm run build`.)
 
----
+### 2. Import the n8n Workflow & Enable CORS
 
-## n8n Import & CORS Setup
+1. Import `workflow/ai-resume-analyzer.json` into your n8n instance.
+2. Reconnect credentials for **Google Gemini Chat Model**, **NVIDIA Nemotron Chat Model**, and **Append or update row in sheet** (select a Google Sheet with columns `analysis_id`, `match_score`, `matching_skills`, `missing_skills`, `summary`).
+3. In the **Webhook** node, confirm `HTTP Method: POST`, `Path: resume-analyzer`, `Respond: Using 'Respond to Webhook' Node`, and **Options → Allowed Origins (CORS)** is set to `*` (or your frontend origin).
+4. **Publish / Activate** the workflow so the production webhook URL is live.
 
-1. Open your n8n dashboard and import `workflow/ai-resume-analyzer.json`.
-2. Reconnect your credentials in the workflow nodes:
-   - **Google Gemini Chat Model** (`googlePalmApi`)
-   - **NVIDIA Nemotron Chat Model** (`nvidiaApi`)
-   - **Append or update row in sheet** (`googleSheetsOAuth2Api`) and select your Google Sheet (`analysis_id`, `match_score`, `matching_skills`, `missing_skills`, `summary` columns).
-3. In the **Webhook** node, verify:
-   - **HTTP Method:** `POST`
-   - **Path:** `resume-analyzer`
-   - **Respond:** `Using 'Respond to Webhook' Node`
-   - **Options → Allowed Origins (CORS):** `*` (or your Vercel domain for stricter production access).
-4. **Publish / Activate** the workflow so the production webhook URL is live (not `/webhook-test/`).
+### 3. Deploy a Fork to Vercel
 
----
-
-## Deploying Frontend to Vercel
-
-This repository includes `vercel.json` and `scripts/build-config.mjs` so Vercel injects `WEBHOOK_URL` at build time without committing secrets:
-
-1. Import `AnandKumar56/AI-Resume-Analyzer` in [Vercel](https://vercel.com/new).
-2. Leave **Framework Preset** as **Other** (`vercel.json` sets `buildCommand: "node scripts/build-config.mjs"` and `outputDirectory: "frontend"`).
-3. Expand **Environment Variables**, add:
-   - **Key:** `WEBHOOK_URL`
-   - **Value:** `https://your-n8n-domain/webhook/resume-analyzer`
-   - **Important:** Click **Add** (and **Save** if editing existing Project Settings) so the variable is persisted before deploying.
-4. Click **Deploy**.
+1. Fork this repository and import it in [Vercel](https://vercel.com/new) with **Framework Preset** set to **Other** (`vercel.json` handles build and output settings).
+2. Under **Environment Variables**, add `WEBHOOK_URL` set to your published n8n webhook URL, and click **Add** (and **Save** if updating Project Settings) so the variable is persisted.
+3. Click **Deploy**.
